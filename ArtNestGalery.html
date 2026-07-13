@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Nest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f4eae1;
+            --primary-color: #8c6239;
+            --accent-color: #d9a05b;
+            --text-color: #2b2017;
+            --card-bg: #faf5f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--bg-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--bg-color);
+            text-decoration: none;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+
+        .page-view {
+            display: block;
+        }
+
+        .sub-page-view {
+            display: none;
+            padding: 120px 20px 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        section {
+            padding: 100px 20px 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+        }
+
+
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 140px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(140, 98, 57, 0.2);
+        }
+
+        #home h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        #home p {
+            font-size: 18px;
+            max-width: 600px;
+            color: #594331;
+            margin-bottom: 30px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1600px;
+            height: 600px;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .carousel-slide {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(140, 98, 57, 0.8);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 15px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        .prev-btn {
+            left: 15px;
+        }
+
+        .next-btn {
+            right: 15px;
+        }
+
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .art-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(140, 98, 57, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .art-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(140, 98, 57, 0.15);
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(140, 98, 57, 0.1);
+        }
+
+        .art-card h3 {
+            padding: 20px 15px 10px 15px;
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .art-card p {
+            padding: 0 15px 20px 15px;
+            font-size: 14px;
+            color: #665241;
+        }
+
+
+        .view-btn,
+        .cart-btn {
+            display: inline-block;
+            margin: 10px 15px 20px 15px;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        .view-btn:hover,
+        .cart-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        .back-btn-bottom {
+            display: inline-block;
+            margin: 50px auto 20px auto;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn-bottom:hover {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+
+        .inner-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 40px auto 0 auto;
+        }
+
+        .art-box {
+            background: var(--card-bg);
+            padding: 15px;
+            border: 1px solid rgba(140, 98, 57, 0.2);
+            border-radius: 4px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .art-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        .art-box h3 {
+            font-size: 17px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .art-box .details {
+            font-size: 13px;
+            color: #665241;
+            margin-bottom: 4px;
+        }
+
+        .art-box .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .art-box .cart-btn {
+            margin: 5px 0 0 0;
+            width: 100%;
+            text-align: center;
+        }
+
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            text-align: center;
+        }
+
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border: 1px solid rgba(140, 98, 57, 0.2);
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(140, 98, 57, 0.3);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Georgia', serif;
+            font-size: 15px;
+            border-radius: 2px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 1px solid var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="showMainPage()">Art Nest Gallery</div>
+            <nav>
+                <ul>
+                    <li><a onclick="showMainPage(); window.location.hash='home'">Home</a></li>
+                    <li><a onclick="showMainPage(); window.location.hash='services'">Service</a></li>
+                    <li><a onclick="showMainPage(); window.location.hash='about'">About</a></li>
+                    <li><a onclick="showMainPage(); window.location.hash='find'">Find</a></li>
+                    <li><a onclick="showMainPage(); window.location.hash='contact'">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div id="main-page" class="page-view">
+
+
+        <section id="home">
+            <h1>The Art Vault</h1>
+            <p>Welcome To Our Curated Collection oF Fine Aesthetic Visuals and Hand-Crafted Artwork."Where Every Stroke
+                Carrires a Soul...."</p>
+
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+
+                    <img src="https://i.pinimg.com/736x/46/35/91/46359126510f236dea577dc705861062.jpg"
+                        alt="Exhibition 1">
+                    <img src="https://i.pinimg.com/736x/9c/43/ca/9c43cabd89912fbc56404210176fd5cd.jpg"
+                        alt="Exhibition 2">
+                    <img src="https://i.pinimg.com/736x/b3/07/93/b30793dac9419091bd9558be1c195956.jpg"
+                        alt="Exhibition 3">
+                    <img src="https://i.pinimg.com/vwebp/736x/13/b4/94/13b494c149b7a66c01718b58e1ade9c1.webp"
+                        alt="Exhibition 4">
+                </div>
+            </div>
+        </section>
+
+
+        <section id="services">
+            <h2 class="section-title">Our Art Services</h2>
+            <div class="grid-container">
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/736x/88/33/33/883333aad5e6f2db1359b7146b964535.jpg"
+                        alt="Traditional">
+                    <h3>Traditional Paintings</h3>
+                    <p>Timeless Artworks Reflecting Cultural Heritage And Classical Methodologies.</p>
+                    <button class="view-btn" onclick="showSubPage('traditional-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/vwebp/1200x/e4/a1/7d/e4a17d1f0a3e63ebd77d6f575450e136.webp"
+                        alt="Vintage">
+                    <h3>Vintage Paintings</h3>
+                    <p>Retro Aesthetics Capturing The Golden Cinematic Essence And Classic Textures.</p>
+                    <button class="view-btn" onclick="showSubPage('vintage-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/1200x/92/8b/83/928b838a624e7fafe182e4d90623ab0b.jpg" alt="Sketches">
+                    <h3>Sketches & Pencil Art</h3>
+                    <p>Highly Precise Graphite Concepts, Detailed Fine Lines, And Light Shading Play.</p>
+                    <button class="view-btn" onclick="showSubPage('sketches-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/736x/f4/5b/d5/f45bd5e9b63918dc7ad412dff4511a69.jpg" alt="Watercolor">
+                    <h3>Watercolor Drawings</h3>
+                    <p>Soft Flowing Color Gradients Blended Elegantly On High-Textured Surfaces.</p>
+                    <button class="view-btn" onclick="showSubPage('watercolor-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/736x/fd/d7/8f/fdd78fe1b6346b8d761b31cb59eed4fe.jpg" alt="Digital">
+                    <h3>Digital & Portraits</h3>
+                    <p>Modern Conceptual Digital Strokes Capturing Real Expressions And Details.</p>
+                    <button class="view-btn" onclick="showSubPage('digital-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/1200x/a0/be/2c/a0be2c71d7292df7d6238ff8e8cedfa3.jpg" alt="Nature">
+                    <h3>Nature Art</h3>
+                    <p>Beautiful Landscapes, Scenic View Illustrations, And Raw Environment Studies.</p>
+                    <button class="view-btn" onclick="showSubPage('nature-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/736x/19/7c/54/197c549c3795b61369b7f1793826779c.jpg" alt="Historic">
+                    <h3>Historic & Spirituals</h3>
+                    <p>Mystical Symbolism, Historical Representations, And Spiritual Portrayals.</p>
+                    <button class="view-btn" onclick="showSubPage('historic-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/736x/a7/4c/85/a74c85bd5426ab0851484b5acfa78977.jpg" alt="Abstract">
+                    <h3>Modern Abstract Art</h3>
+                    <p>Deep Non-Representational Forms, Expressions, And Deep Thoughts.</p>
+                    <button class="view-btn" onclick="showSubPage('abstract-page')">View Collection</button>
+                </div>
+                <div class="art-card">
+                    <img src="https://i.pinimg.com/1200x/b0/a5/34/b0a534c708d87cd5842ae1179dce9271.jpg"
+                        alt="Oil Canvas">
+                    <h3>Oil Canvas Masterpieces</h3>
+                    <p>Rich Heavy Textures And Layered Dramatic Oil Painting Styles.</p>
+                    <button class="view-btn" onclick="showSubPage('oil-page')">View Collection</button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="about">
+            <h2 class="section-title">About Us</h2>
+            <p>Our Theme Revolves Around The Deep Passion For Visual Stories Told Through Strokes And Palettes. We
+                Combine Traditional Techniques With Vintage Visual Styles To Capture Aesthetics That Stand Out
+                Gracefully Across Time.</p>
+            <p>"Not just an art gallery—every masterpiece is a journey of emotions, memories, and imagination."</p>
+        </section>
+
+
+        <section id="find">
+            <h2 class="section-title">Find Us</h2>
+            <div class="find-container">
+                <form action="#" method="POST" onsubmit="alert('Message Sent Successfully!'); return false;">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email ID</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+    
+<div id="traditional-page" class="sub-page-view">
+        <h1 class="section-title"> Traditional Paintings</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img src="https://i.pinimg.com/736x/57/04/6b/57046b42fdb667cbcb58861093d8ee5e.jpg"
+                    alt="Art">
+                <h3>Traditional 1</h3>
+                <div class="price">₹2000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/9b/10/f4/9b10f469993c64d8eafe349b827b3897.webp" alt="Art">
+                <h3>Traditional 2</h3>
+                <div class="price">₹2500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/89/fd/43/89fd43b93f287dacd5c0efea32a66700.webp" alt="Art">
+                <h3>Traditional 3</h3>
+                <div class="price">₹3000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/6b/2e/44/6b2e44c382d69901f56b46459a3f5a24.jpg"
+                    alt="Art">
+                <h3>Traditional 4</h3>
+                <div class="price">₹3500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/8d/5c/c2/8d5cc24c7bce249f98a84acfd323a019.webp" alt="Art">
+                <h3>Traditional 5</h3>
+                <div class="price">₹4000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/ac/b0/8d/acb08d581668cb587590dd83c0422fe1.webp" alt="Art">
+                <h3>Traditional 6</h3>
+                <div class="price">₹4500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/2c/fa/d8/2cfad8416b35974a0f995a4fd2de3dbc.jpg"
+                    alt="Art">
+                <h3>Traditional 7</h3>
+                <div class="price">₹4500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/85/61/2c/85612c07981a5c08dd2eb4df6a6c8255.jpg"
+                    alt="Art">
+                <h3>Traditional 8</h3>
+                <div class="price">₹5000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/1a/80/cf/1a80cfb52285f9518e5e1281aeaa2e95.jpg"
+                    alt="Art">
+                <h3>Traditional 9</h3>
+                <div class="price">₹5500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/1c/35/d4/1c35d442dd1b5cce489a6a8a31cdcf29.jpg"
+                    alt="Art">
+                <h3>Traditional 10</h3>
+                <div class="price">₹6000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/f3/81/58/f3815852033287c7c64b0c6c75b8744c.jpg"
+                    alt="Art">
+                <h3>Traditional 11</h3>
+                <div class="price">₹6500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+    </div>
+
+
+    <div id="vintage-page" class="sub-page-view">
+        <h1 class="section-title">Vintage Paintings</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/85/60/53/8560535e3d9d333dac735bc1305ae627.webp" alt="Art">
+                <h3>Vintage 1</h3>
+                <div class="price">₹2200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/f0/73/11/f07311a0612338f87a2e9ceea6c7ff3d.jpg"
+                    alt="Art">
+                <h3>Vintage 2</h3>
+                <div class="price">₹2700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/3a/56/66/3a56667d91d0e4723ca257849486fed6.jpg"
+                    alt="Art">
+                <h3>Vintage 3</h3>
+                <div class="price">₹3200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/bc/9c/a9/bc9ca95a26e2443c8bc88ba8bee39512.jpg"
+                    alt="Art">
+                <h3>Vintage 4</h3>
+                <div class="price">₹3700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/aa/e9/97/aae9972d1b463656454e245d924d6875.jpg"
+                    alt="Art">
+                <h3>Vintage 5</h3>
+                <div class="price">₹4200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/d7/82/66/d78266bf419773b66f0e509475796b4d.jpg"
+                    alt="Art">
+                <h3>Vintage 6</h3>
+                <div class="price">₹4700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/ea/40/ed/ea40ed5738b0711afae6537fadf65858.webp" alt="Art">
+                <h3>Vintage 7</h3>
+                <div class="price">₹5200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/ea/40/ed/ea40ed5738b0711afae6537fadf65858.webp" alt="Art">
+                <h3>Vintage 8</h3>
+                <div class="price">₹5700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/originals/ad/9d/50/ad9d50ca8f39fff9e64f1573bcc35f37.png"
+                    alt="Art">
+                <h3>Vintage 9</h3>
+                <div class="price">₹6200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/1b/c0/ca/1bc0caba6b5a07e8c515651d52038c1b.jpg"
+                    alt="Art">
+                <h3>Vintage 10</h3>
+                <div class="price">₹6700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+    </div>
+
+
+    <div id="sketches-page" class="sub-page-view">
+        <h1 class="section-title">Sketches & Pencil Art</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img src="https://i.pinimg.com/736x/00/76/16/0076165c0567dd332634400355a6aedc.jpg"
+                    alt="Art">
+                <h3>Sketch 1</h3>
+                <div class="price">₹1500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/61/18/75/611875b7a6350f2354cd1bd9bf27ed51.jpg"
+                    alt="Art">
+                <h3>Sketch 2</h3>
+                <div class="price">₹1800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/74/ac/76/74ac760840f067e0e666805cc87633db.jpg"
+                    alt="Art">
+                <h3>Sketch 3</h3>
+                <div class="price">₹2100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/0e/27/77/0e2777257170a7eb6ccbb3615668bdf5.webp" alt="Art">
+                <h3>Sketch 4</h3>
+                <div class="price">₹2400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/79/84/1e/79841ec5b1f3c2f149e998501f7ae933.webp" alt="Art">
+                <h3>Sketch 5</h3>
+                <div class="price">₹2700</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/b8/be/b2/b8beb24017d8725590e864a04d0b3dec.jpg"
+                    alt="Art">
+                <h3>Sketch 6</h3>
+                <div class="price">₹3000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/3c/49/1f/3c491fef450363cf81565befb35d99a6.webp" alt="Art">
+                <h3>Sketch 7</h3>
+                <div class="price">₹3300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/1f/83/a6/1f83a6b7edfc339d5f561e48fb922e73.jpg"
+                    alt="Art">
+                <h3>Sketch 8</h3>
+                <div class="price">₹3600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/b5/7c/7c/b57c7c2d28e3aca4bbe0165caad00e51.jpg"
+                    alt="Art">
+                <h3>Sketch 9</h3>
+                <div class="price">₹3900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/cc/c2/68/ccc268c66e251ddf081bf5f4b6bc63b5.jpg"
+                    alt="Art">
+                <h3>Sketch 10</h3>
+                <div class="price">₹4200</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+    </div>
+    <div id="watercolor-page" class="sub-page-view">
+        <h1 class="section-title">Watercolor Drawings</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/42/64/89/426489cecae252650247393d43457d44.webp" alt="Art">
+                <h3>Watercolor 1</h3>
+                <div class="price">₹2100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/6d/98/43/6d98430a27e329807c1a68398a145575.webp" alt="Art">
+                <h3>Watercolor 2</h3>
+                <div class="price">₹2600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/d7/ca/7a/d7ca7af0ffb440ff169944b16fcf20c2.webp" alt="Art">
+                <h3>Watercolor 3</h3>
+                <div class="price">₹3100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/96/35/a5/9635a5cd812722f5ce577159db89efba.webp" alt="Art">
+                <h3>Watercolor 4</h3>
+                <div class="price">₹3600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/0a/04/46/0a04469cf682597cd35b7676e9840386.jpg"
+                    alt="Art">
+                <h3>Watercolor 5</h3>
+                <div class="price">₹4100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/d4/95/5e/d4955ef1b37bf0723d643ac85b77e3f3.webp" alt="Art">
+                <h3>Watercolor 6</h3>
+                <div class="price">₹4600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/56/af/ea/56afea6f9253c582601808af12bbb42c.jpg"
+                    alt="Art">
+                <h3>Watercolor 7</h3>
+                <div class="price">₹5100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/35/64/25/356425160fe2500a3a52053d59f3e8ad.jpg"
+                    alt="Art">
+                <h3>Watercolor 8</h3>
+                <div class="price">₹5600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/59/36/07/593607e53eb5c9f8e99d965874e53dfa.jpg"
+                    alt="Art">
+                <h3>Watercolor 9</h3>
+                <div class="price">₹6100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/8f/6f/f9/8f6ff9c5f7382f2e48a0085fdf98f5c3.webp" alt="Art">
+                <h3>Watercolor 10</h3>
+                <div class="price">₹6600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+
+    </div>
+
+
+    <div id="digital-page" class="sub-page-view">
+        <h1 class="section-title">Digital Art & Portraits</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/95/01/15/9501150931af56695ab731e6c5a133f3.jpg"
+                    alt="Art">
+                <h3>Digital 1</h3>
+                <div class="price">₹1900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/16/c1/b4/16c1b49993b07b56bb6d75cb3d695b58.webp" alt="Art">
+                <h3>Digital 2</h3>
+                <div class="price">₹2400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/ce/fa/d3/cefad3bec21bdf96b71aaa18c5679fe2.webp" alt="Art">
+                <h3>Digital 3</h3>
+                <div class="price">₹2900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/1e/d6/ec/1ed6ecceb197962aac17b852d327ae32.webp" alt="Art">
+                <h3>Digital 4</h3>
+                <div class="price">₹3400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/61/f2/ac/61f2ac86d53645de1fa08a49c90cc035.webp" alt="Art">
+                <h3>Digital 5</h3>
+                <div class="price">₹3900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/e7/2b/00/e72b00b7d0c209ddda7c7b796009b80e.webp" alt="Art">
+                <h3>Digital 6</h3>
+                <div class="price">₹4400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/fa/36/8c/fa368c9dbcc83b09892c867b538f1d5d.jpg"
+                    alt="Art">
+                <h3>Digital 7</h3>
+                <div class="price">₹4900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/6e/9a/6e/6e9a6e348759c2cfde06ca0ba1cc626a.jpg"
+                    alt="Art">
+                <h3>Digital 8</h3>
+                <div class="price">₹5400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/c9/c8/f8/c9c8f867a08986103d7b2ea7326f9036.webp" alt="Art">
+                <h3>Digital 9</h3>
+                <div class="price">₹5900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/b8/6b/dd/b86bdd2f8d39d467d1784127f6dca417.jpg"
+                    alt="Art">
+                <h3>Digital 10</h3>
+                <div class="price">₹6400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+
+
+    </div>
+
+
+    <div id="nature-page" class="sub-page-view">
+        <h1 class="section-title">Nature Art</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img src="https://i.pinimg.com/736x/ca/b6/93/cab693d87a9b303b651728264975e6b8.jpg"
+                    alt="Art">
+                <h3>Nature 1</h3>
+                <div class="price">₹2300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/32/0f/c8/320fc872f8fbe4fb5c856e56a11ee1a5.jpg"
+                    alt="Art">
+                <h3>Nature 2</h3>
+                <div class="price">₹2800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/fb/12/32/fb12323522df49047e52fb037b08530e.jpg"
+                    alt="Art">
+                <h3>Nature 3</h3>
+                <div class="price">₹3300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/ba/38/be/ba38beebb9f1346c55d3f49c777869e0.webp" alt="Art">
+                <h3>Nature 4</h3>
+                <div class="price">₹3800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/9e/30/4f/9e304ff255d9b8eb8f561094bdd77e40.webp" alt="Art">
+                <h3>Nature 5</h3>
+                <div class="price">₹4300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/de/40/e1/de40e1ae96dbb58cd9c42ee79593f5a8.jpg"
+                    alt="Art">
+                <h3>Nature 6</h3>
+                <div class="price">₹4800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/30/2d/cf/302dcf9e7d56d55ecbc6197e0468fe0f.webp" alt="Art">
+                <h3>Nature 7</h3>
+                <div class="price">₹5300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/83/54/db/8354db84d3347cd2ecb585005b8f86d8.jpg"
+                    alt="Art">
+                <h3>Nature 8</h3>
+                <div class="price">₹5800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/22/b3/3a/22b33ac7071315f6056b41cb31884964.jpg"
+                    alt="Art">
+                <h3>Nature 9</h3>
+                <div class="price">₹6300</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/90/d2/9c/90d29c53be2dab2e6aaf63c7f9d3b181.jpg"
+                    alt="Art">
+                <h3>Nature 10</h3>
+                <div class="price">₹6800</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+    </div>
+
+
+    <div id="historic-page" class="sub-page-view">
+        <h1 class="section-title">Historic & Spirituals</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/65/4b/57/654b576cd7c36f8d6ab56d6b4b9241c3.webp" alt="Art">
+                <h3>Historic 1</h3>
+                <div class="price">₹2500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/39/24/ea/3924ea591ed867f38566962b30e2bcd9.jpg"
+                    alt="Art">
+                <h3>Historic 2</h3>
+                <div class="price">₹3000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/27/06/6e/27066ee33820b889fd0902f777571aa7.webp" alt="Art">
+                <h3>Historic 3</h3>
+                <div class="price">₹3500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/dd/7b/3d/dd7b3d904035feffbf9663c5fd5786b0.jpg"
+                    alt="Art">
+                <h3>Historic 4</h3>
+                <div class="price">₹4000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/e0/e2/ba/e0e2bac5bcc2f18cf48a8e3c971e4b1f.jpg"
+                    alt="Art">
+                <h3>Historic 5</h3>
+                <div class="price">₹4500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/ae/32/88/ae3288fc4f7e5b879719e362bc66c1cb.jpg"
+                    alt="Art">
+                <h3>Historic 6</h3>
+                <div class="price">₹5000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/3b/e1/ef/3be1ef5d1e6dfe2efeaa1ec18af24820.jpg"
+                    alt="Art">
+                <h3>Historic 7</h3>
+                <div class="price">₹5500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/15/a8/a9/15a8a94a6ab273bfd76c4a1047436df5.jpg"
+                    alt="Art">
+                <h3>Historic 8</h3>
+                <div class="price">₹6000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/c5/5b/89/c55b895cfa3625eb1235d04e1cae4b5a.jpg"
+                    alt="Art">
+                <h3>Historic 9</h3>
+                <div class="price">₹6500</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/9d/e8/74/9de8744c22e2baaa28bcf80ffe0338d5.webp" alt="Art">
+                <h3>Historic 10</h3>
+                <div class="price">₹7000</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+
+    </div>
+
+
+    <div id="abstract-page" class="sub-page-view">
+        <h1 class="section-title">Modern Abstract Art</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/2f/cc/96/2fcc961bfca0bb0b615df52e1bb75d7d.webp" alt="Art">
+                <h3>Abstract 1</h3>
+                <div class="price">₹2400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/16/a6/e0/16a6e0834d0340fc4a4a0a97fb7ae88f.jpg"
+                    alt="Art">
+                <h3>Abstract 2</h3>
+                <div class="price">₹2900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/44/d1/6a/44d16ab818e36eb345ff41fdd2653cae.jpg"
+                    alt="Art">
+                <h3>Abstract 3</h3>
+                <div class="price">₹3400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/13/87/16/138716e97a7d2e9188f7f79a7716a05e.jpg"
+                    alt="Art">
+                <h3>Abstract 4</h3>
+                <div class="price">₹3900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/23/c5/e4/23c5e451c77f9507fbd699492a425238.webp" alt="Art">
+                <h3>Abstract 5</h3>
+                <div class="price">₹4400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/3f/79/fe/3f79fe4b76de67c0536537b03507ff71.webp" alt="Art">
+                <h3>Abstract 6</h3>
+                <div class="price">₹4900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/f9/f0/9e/f9f09e34c9ce52d6c7b40a1e590d704c.jpg"
+                    alt="Art">
+                <h3>Abstract 7</h3>
+                <div class="price">₹5400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/f9/f0/9e/f9f09e34c9ce52d6c7b40a1e590d704c.jpg"
+                    alt="Art">
+                <h3>Abstract 8</h3>
+                <div class="price">₹5900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/5f/ee/37/5fee37b86bc5072e3ea961c3e7e5ccd5.jpg"
+                    alt="Art">
+                <h3>Abstract 9</h3>
+                <div class="price">₹6400</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/72/3d/fb/723dfbb33a8c9b41af9829f8393fc667.jpg"
+                    alt="Art">
+                <h3>Abstract 10</h3>
+                <div class="price">₹6900</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+
+    </div>
+
+
+    <div id="oil-page" class="sub-page-view">
+        <h1 class="section-title">Oil Canvas Masterpieces</h1>
+        <div class="inner-gallery-grid">
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/70/7d/0d/707d0d89fbf0489fe765e4756a0a3c02.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 1</h3>
+                <div class="price">₹2600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/91/9f/e6/919fe60ff7ba41dae04a694219a08895.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 2</h3>
+                <div class="price">₹3100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/1200x/66/8f/8b/668f8b22aa3b3a19b0ea3913ea5b3a3d.webp" alt="Art">
+                <h3>Oil Canvas 3</h3>
+                <div class="price">₹3600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/8c/c1/91/8cc191634c803b6351302e2320c87518.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 4</h3>
+                <div class="price">₹4100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/b0/ef/d0/b0efd0be82f0d16fcdcb3912410763ee.webp" alt="Art">
+                <h3>Oil Canvas 5</h3>
+                <div class="price">₹4600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/3f/eb/59/3feb59e4e7589453ca421720e899ccda.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 6</h3>
+                <div class="price">₹5100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/1200x/fe/f7/6d/fef76da2536ad47e971ade1848c99699.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 7</h3>
+                <div class="price">₹5600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/e0/d7/ef/e0d7eff1a3e594876437c2cec250f9d3.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 8</h3>
+                <div class="price">₹6100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img src="https://i.pinimg.com/736x/12/71/15/1271151210e0fd11bad5ab81980d552b.jpg"
+                    alt="Art">
+                <h3>Oil Canvas 9</h3>
+                <div class="price">₹6600</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+            <div class="art-box"><img
+                    src="https://i.pinimg.com/vwebp/736x/29/46/92/29469219844832963154f2a7d0eaee3a.webp" alt="Art">
+                <h3>Oil Canvas 10</h3>
+                <div class="price">₹7100</div><button class="cart-btn" onclick="alert('Added to Cart!')">Add to
+                    Cart</button>
+            </div>
+        </div>
+        <button class="back-btn-bottom" onclick="showMainPage()">&larr;Back to Gallery</button>
+
+    </div>
+<div>
+        <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p><text-align>
+                <center>Email Id:theartvault@gmail.com</center>
+            </text-align></p>
+        <p><text-align>
+                <center>Phone Number:7871094048</center>
+            </text-align></p>
+        <p><text-align>
+                <center>Location: Tirunelveli,Tamil Nadu.</center>
+            </text-align></p>
+
+    </section>
+    
+
+    <footer>
+        <p>&copy; 2026 Art Nest Gallery. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        function showMainPage() {
+            document.getElementById('main-page').style.display = 'block';
+            var subPages = document.getElementsByClassName('sub-page-view');
+            for (var i = 0; i < subPages.length; i++) {
+                subPages[i].style.display = 'none';
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function showSubPage(pageId) {
+            document.getElementById('main-page').style.display = 'none';
+            var subPages = document.getElementsByClassName('sub-page-view');
+            for (var i = 0; i < subPages.length; i++) {
+                subPages[i].style.display = 'none';
+            }
+            document.getElementById(pageId).style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+
+        const slideContainer = document.getElementById('carouselSlide');
+        let currentSlide = 0;
+        const totalExhibits = 4;
+
+        function scrollExhibit() {
+            currentSlide++;
+            if (currentSlide >= totalExhibits) {
+                currentSlide = 0;
+            }
+            slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        setInterval(scrollExhibit, 3000);
+    </script>
+
+</body>
+
+</html>
